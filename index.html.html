@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Farm2Door — Fresh From Farm. Delivered to Your Door.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+/* ===== Tokens ===== */
+:root{--g:#2E7D32;--lg:#E8F5E9;--dg:#1B4332;--cream:#FFFDF5;--or:#F4A261;--text:#34443a;--muted:#667a6d;--line:#dbe7dd;--grad:linear-gradient(135deg,#2E7D32,#52a447);--shadow:0 10px 28px rgba(27,67,50,.10);--r:20px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Nunito Sans',sans-serif;background:var(--cream);color:var(--text);line-height:1.6;overflow-x:hidden}
+h1,h2,h3,h4{font-family:'Fraunces',serif;color:var(--dg);line-height:1.15}
+a{color:inherit;text-decoration:none}
+section{scroll-margin-top:70px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+.sec{padding:90px 0}.sec.alt{background:var(--lg)}
+.head{max-width:620px;margin-bottom:40px}
+.head h2{font-size:clamp(1.9rem,4vw,2.6rem);margin-bottom:10px}
+.head p{color:var(--muted)}
+:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;cursor:pointer;font:700 1rem 'Nunito Sans',sans-serif;padding:13px 28px;border-radius:999px;transition:transform .2s,box-shadow .2s,background .2s}
+.btn-p{background:var(--grad);color:#fff;box-shadow:0 8px 20px rgba(46,125,50,.35)}
+.btn-p:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(46,125,50,.45)}
+.btn-o{background:#fff;color:var(--dg);border:2px solid var(--dg)}
+.btn-o:hover{background:var(--dg);color:#fff;transform:translateY(-3px)}
+.btn-sm{padding:10px 20px;font-size:.92rem}
+.btn-w{width:100%}
+/* nav */
+nav{position:fixed;inset:0 0 auto;z-index:50;transition:.3s}
+nav.stuck{background:rgba(255,253,245,.96);backdrop-filter:blur(8px);box-shadow:0 4px 18px rgba(27,67,50,.12)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{font:800 1.5rem 'Fraunces',serif;color:var(--dg);display:flex;align-items:center;gap:8px}
+.logo i{background:var(--grad);color:#fff;width:36px;height:36px;border-radius:12px;display:grid;place-items:center;font-size:1rem}
+.menu{display:flex;gap:4px;list-style:none}
+.menu a{padding:8px 14px;border-radius:999px;font-weight:600;font-size:.95rem;transition:.2s}
+.menu a:hover{background:var(--lg)}.menu a.active{background:var(--g);color:#fff}
+.burger{display:none;background:none;border:0;font-size:1.5rem;color:var(--dg);cursor:pointer}
+/* hero */
+#home{padding:128px 0 80px;background:radial-gradient(circle at 85% 15%,#d4ecd6,transparent 45%),var(--cream)}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.badge{display:inline-block;background:var(--or);color:var(--dg);font-weight:700;font-size:.85rem;padding:6px 16px;border-radius:999px;margin-bottom:18px}
+#home h1{font-size:clamp(2.4rem,5.6vw,4.1rem);margin-bottom:18px;animation:rise .8s both}
+#home .lead{font-size:1.1rem;max-width:540px;margin-bottom:28px;animation:rise .8s .12s both}
+.ctas{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:32px;animation:rise .8s .24s both}
+.trust{display:flex;gap:22px;flex-wrap:wrap;font-weight:700;color:var(--dg)}
+.trust i{color:var(--g);margin-right:7px}
+.blob{background:var(--grad);border-radius:42% 58% 55% 45%/50% 45% 55% 50%;aspect-ratio:1;max-width:440px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);place-items:center;padding:34px;font-size:clamp(2.6rem,7vw,4.2rem);box-shadow:0 30px 60px rgba(46,125,50,.35);animation:float 6s ease-in-out infinite}
+.blob span{filter:drop-shadow(0 8px 8px rgba(0,0,0,.2))}
+@keyframes float{50%{transform:translateY(-12px) rotate(1.5deg)}}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}}
+/* cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:24px}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:24px;box-shadow:var(--shadow);transition:transform .3s,box-shadow .3s}
+.card:hover{transform:translateY(-6px);box-shadow:0 20px 40px rgba(27,67,50,.16)}
+.pic{height:140px;border-radius:14px;background:var(--lg);display:grid;place-items:center;font-size:3.4rem;margin-bottom:14px;position:relative}
+.fresh{position:absolute;top:10px;left:10px;background:var(--g);color:#fff;font:700 .72rem 'Nunito Sans';padding:4px 10px;border-radius:999px}
+.prod h3{font-size:1.2rem;margin-bottom:6px}
+.prod p{color:var(--muted);font-size:.92rem;margin-bottom:10px}
+.items{list-style:none;margin-bottom:16px;font-size:.9rem}
+.items li:before{content:"\f00c";font:900 .7rem 'Font Awesome 6 Free';color:var(--g);margin-right:8px}
+.pfoot{display:flex;justify-content:space-between;align-items:center}
+.price{font:800 1.4rem 'Fraunces',serif;color:var(--dg)}.price small{font:400 .8rem 'Nunito Sans';color:var(--muted)}
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;position:relative;margin-bottom:40px}
+.steps:before{content:"";position:absolute;top:36px;left:12%;right:12%;border-top:3px dashed var(--g);opacity:.5}
+.step{text-align:center;position:relative}
+.step .ic{width:74px;height:74px;border-radius:50%;background:var(--grad);color:#fff;font-size:1.7rem;display:grid;place-items:center;margin:0 auto 14px;box-shadow:0 0 0 8px var(--lg)}
+.step h3{font-size:1.15rem;margin-bottom:6px}.step p{font-size:.93rem;color:var(--muted)}
+.center{text-align:center}
+/* farmers */
+#farmers{background:linear-gradient(rgba(27,67,50,.93),rgba(27,67,50,.93)),repeating-linear-gradient(100deg,#2E7D32 0 18px,#255f2a 18px 36px)}
+#farmers .head h2,#farmers .head p{color:#fff}
+.farmer{text-align:center}
+.av{width:88px;height:88px;border-radius:50%;margin:0 auto 12px;display:grid;place-items:center;color:#fff;font:800 1.8rem 'Fraunces',serif;box-shadow:0 0 0 5px var(--lg)}
+.farmer .farm{color:var(--g);font-weight:700}
+.farmer .loc{font-size:.88rem;color:var(--muted);margin-bottom:10px}
+.farmer p{font-size:.9rem;margin:10px 0}
+.tags span{display:inline-block;background:var(--lg);color:var(--dg);font-size:.78rem;font-weight:700;padding:4px 11px;border-radius:999px;margin:2px}
+/* plans + builder */
+.plan{position:relative;cursor:pointer;display:flex;flex-direction:column;border:2px solid var(--line)}
+.plan.pop{border-color:var(--g)}
+.plan.sel{border-color:var(--or);box-shadow:0 0 0 4px rgba(244,162,97,.3)}
+.plan .badge{position:absolute;top:-14px;left:50%;transform:translateX(-50%);margin:0;background:var(--g);color:#fff}
+.plan h3{font-size:1.3rem}.plan .price{font-size:2rem;margin:6px 0 4px}
+.plan .bx{color:var(--g);font-weight:700;margin-bottom:12px}
+.plan ul{list-style:none;flex:1;margin-bottom:18px}.plan li{padding:4px 0;font-size:.94rem}.plan li i{color:var(--g);margin-right:8px}
+.build{display:grid;grid-template-columns:1.5fr 1fr;gap:30px;margin-top:60px;align-items:start}
+.build h3{font-size:1.4rem;margin:26px 0 12px}.build h3:first-child{margin-top:0}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.opt{display:block;position:relative;background:#fff;border:2px solid var(--line);border-radius:14px;padding:14px;cursor:pointer;transition:.2s;font-weight:700;color:var(--dg)}
+.opt:hover{border-color:var(--g)}
+.opt input{position:absolute;opacity:0}
+.opt:has(input:checked){border-color:var(--g);background:var(--lg);box-shadow:0 0 0 3px rgba(46,125,50,.2)}
+.opt:has(input:focus-visible){outline:3px solid var(--or)}
+.opt small{display:block;font-weight:400;color:var(--muted)}
+.opt .pr{color:var(--g)}
+.note{margin-top:10px;font-size:.92rem;background:var(--lg);padding:10px 14px;border-radius:10px}
+.sum{position:sticky;top:84px;background:#fff;border:2px solid var(--g);border-radius:var(--r);padding:24px;box-shadow:var(--shadow)}
+.sum h3{font-size:1.3rem;margin-bottom:12px}
+.row{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px dashed var(--line);font-size:.93rem}
+.row span:last-child{font-weight:700;text-align:right}
+.total{display:flex;justify-content:space-between;align-items:center;margin:14px 0;font:800 1.3rem 'Fraunces',serif;color:var(--dg)}
+.total b{color:var(--g);font-size:1.7rem}
+/* form */
+.formbox{margin-top:50px;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:34px;box-shadow:var(--shadow);scroll-margin-top:90px}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px}.full{grid-column:1/-1}
+label{display:block;font-weight:700;font-size:.9rem;margin-bottom:5px;color:var(--dg)}
+input[type=text],input[type=email],input[type=tel],textarea{width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;font:1rem 'Nunito Sans',sans-serif;background:#fff}
+input[readonly]{background:var(--lg);color:var(--dg);font-weight:600}
+input:focus,textarea:focus{outline:0;border-color:var(--g);box-shadow:0 0 0 3px rgba(46,125,50,.2)}
+.bad{border-color:#d92d20!important;background:#fffafa!important}
+.err{display:block;color:#b42318;font-size:.82rem;min-height:1.1em;margin-top:3px}
+.ok{display:none;margin-top:18px;padding:20px;border-radius:14px;background:#ecfdf3;color:#067647;border:1px solid #abefc6}
+.ok.show{display:block;animation:rise .4s both}.ok h4{color:#067647;margin-bottom:6px;font-size:1.25rem}
+/* reviews */
+.stars{color:var(--or);margin-bottom:8px}
+.who{display:flex;gap:12px;align-items:center;margin-top:14px}
+.who .av{width:48px;height:48px;font-size:1.05rem;margin:0;box-shadow:none}
+.who small{display:block;color:var(--muted)}
+.band{margin:44px 0;background:var(--dg);border-radius:var(--r);padding:32px;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:18px;text-align:center;color:#cfe5d4}
+.band b{display:block;font:800 2.3rem 'Fraunces',serif;color:#fff}
+.cta{background:var(--grad);border-radius:var(--r);padding:48px 24px;text-align:center;color:#fff}
+.cta h2{color:#fff;margin-bottom:18px;font-size:clamp(1.6rem,3.5vw,2.3rem)}
+.cta .btn{background:#fff;color:var(--dg)}.cta .btn:hover{background:var(--or);transform:translateY(-3px)}
+footer{background:var(--dg);color:#a9c7b3;text-align:center;padding:28px 0;font-size:.92rem}
+/* modal */
+.overlay{position:fixed;inset:0;background:rgba(27,67,50,.7);display:none;align-items:center;justify-content:center;padding:18px;z-index:100;opacity:0;transition:opacity .25s}
+.overlay.show{display:flex}.overlay.fade{opacity:1}
+.modal{background:#fff;border-radius:22px;max-width:560px;width:100%;max-height:90vh;overflow:auto;padding:32px;position:relative;transform:translateY(20px);transition:transform .25s}
+.overlay.fade .modal{transform:none}
+.x{position:absolute;top:14px;right:14px;width:38px;height:38px;border-radius:50%;border:0;background:var(--lg);color:var(--dg);cursor:pointer;font-size:1.1rem}
+.x:hover{background:var(--g);color:#fff}
+.modal h3{font-size:1.6rem;margin:0 40px 6px 0}.modal h4{margin:18px 0 10px}
+.mres{margin-top:18px;background:var(--lg);border-radius:14px;padding:16px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+#top{position:fixed;right:22px;bottom:22px;width:48px;height:48px;border-radius:50%;border:0;background:var(--grad);color:#fff;font-size:1.1rem;cursor:pointer;box-shadow:0 8px 20px rgba(46,125,50,.4);opacity:0;pointer-events:none;transform:translateY(14px);transition:.3s;z-index:60}
+#top.show{opacity:1;pointer-events:auto;transform:none}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s}.rv.in{opacity:1;transform:none}
+@media(max-width:960px){
+ .hero{grid-template-columns:1fr}.blob{max-width:340px}
+ .steps{grid-template-columns:1fr 1fr}.steps:before{display:none}
+ .build{grid-template-columns:1fr}.sum{position:static}
+ .burger{display:block}
+ .menu{position:absolute;top:68px;left:0;right:0;background:var(--cream);flex-direction:column;padding:10px 22px 18px;display:none;box-shadow:0 12px 20px rgba(27,67,50,.12)}
+ .menu.open{display:flex}.menu a{display:block}
+}
+@media(max-width:600px){.sec{padding:64px 0}.steps{grid-template-columns:1fr}.fgrid{grid-template-columns:1fr}.formbox,.modal{padding:22px 18px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<nav id="nav" aria-label="Main navigation">
+ <div class="wrap nav-in">
+  <a href="#home" class="logo"><i class="fa-solid fa-leaf" aria-hidden="true"></i>Farm2Door</a>
+  <button class="burger" id="burger" aria-label="Toggle menu" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
+  <ul class="menu" id="menu">
+   <li><a href="#home">Home</a></li><li><a href="#boxes">Our Boxes</a></li><li><a href="#how">How It Works</a></li>
+   <li><a href="#farmers">Our Farmers</a></li><li><a href="#subscribe">Subscriptions</a></li><li><a href="#reviews">Reviews</a></li>
+  </ul>
+ </div>
+</nav>
+
+<!-- SECTION 1: HERO -->
+<section id="home">
+ <div class="wrap hero">
+  <div>
+   <span class="badge"><i class="fa-solid fa-seedling"></i> Farm Fresh Daily</span>
+   <h1>Fresh From Farm. Delivered to Your Door.</h1>
+   <p class="lead">Enjoy farm-fresh fruits and vegetables delivered straight to your home. Healthy food, local farmers, and sustainable living — all in one box.</p>
+   <div class="ctas"><a href="#boxes" class="btn btn-p">Explore Fresh Boxes</a><a href="#subscribe" class="btn btn-o">Subscribe Now</a></div>
+   <div class="trust"><span><i class="fa-solid fa-circle-check"></i>100% Fresh Produce</span><span><i class="fa-solid fa-tractor"></i>Direct From Local Farms</span><span><i class="fa-solid fa-truck-fast"></i>Doorstep Delivery</span></div>
+  </div>
+  <div class="blob" role="img" aria-label="Illustration of fresh fruits and vegetables: apples, carrots, broccoli, strawberries, tomatoes and grapes"><span>🍎</span><span>🥕</span><span>🥦</span><span>🍓</span><span>🍅</span><span>🍇</span></div>
+ </div>
+</section>
+
+<!-- SECTION 2: BOXES -->
+<section id="boxes" class="sec">
+ <div class="wrap">
+  <div class="head rv"><h2>Pick a box, then make it yours</h2><p>Four hand-packed boxes. Choose Customize Box to pick a size and see the price.</p></div>
+  <div class="grid" id="boxGrid"></div>
+ </div>
+</section>
+
+<!-- SECTION 3: HOW IT WORKS -->
+<section id="how" class="sec alt">
+ <div class="wrap">
+  <div class="head rv"><h2>From the field to your kitchen in a day</h2><p>Four simple steps, no middlemen.</p></div>
+  <div class="steps rv">
+   <div class="step"><div class="ic"><i class="fa-solid fa-basket-shopping"></i></div><h3>Choose Your Box</h3><p>Select your preferred fruit or vegetable box.</p></div>
+   <div class="step"><div class="ic"><i class="fa-solid fa-wheat-awn"></i></div><h3>Farmers Harvest Fresh</h3><p>Local farmers harvest fresh produce directly from their farms.</p></div>
+   <div class="step"><div class="ic"><i class="fa-solid fa-box-open"></i></div><h3>Quality Check &amp; Packing</h3><p>Every product is quality-checked and packed carefully.</p></div>
+   <div class="step"><div class="ic"><i class="fa-solid fa-truck-fast"></i></div><h3>Doorstep Delivery</h3><p>Fresh groceries are delivered directly to your home.</p></div>
+  </div>
+  <div class="center"><a href="#subscribe" class="btn btn-p">Get Fresh Produce</a></div>
+ </div>
+</section>
+
+<!-- SECTION 4: FARMERS -->
+<section id="farmers" class="sec">
+ <div class="wrap">
+  <div class="head rv"><h2>Meet the people who grow your food</h2><p>Every box is sourced from small farms we visit and know by name.</p></div>
+  <div class="grid" id="farmerGrid"></div>
+ </div>
+</section>
+
+<!-- SECTION 5: SUBSCRIPTIONS -->
+<section id="subscribe" class="sec alt">
+ <div class="wrap">
+  <div class="head rv"><h2>Build your subscription</h2><p>Choose a plan, set your box size, add extras, and pick how often we deliver.</p></div>
+  <div class="grid" id="planGrid"></div>
+
+  <div class="build">
+   <div>
+    <h3>1. Box size</h3>
+    <div class="opts" id="sizeOpts"></div>
+    <div class="note" id="sizeNote"></div>
+    <h3>2. Add-on products</h3>
+    <div class="opts" id="addonOpts"></div>
+    <h3>3. Delivery frequency</h3>
+    <div class="opts" id="freqOpts"></div>
+    <div class="note" id="freqNote">Select how often you want your box.</div>
+   </div>
+   <aside class="sum" aria-live="polite">
+    <h3>Order summary</h3>
+    <div id="sumRows"></div>
+    <div class="total"><span>Total</span><b id="sumTotal">₹0</b></div>
+    <button class="btn btn-p btn-w" id="orderBtn">Subscribe &amp; Order Now</button>
+   </aside>
+  </div>
+
+  <form class="formbox" id="orderForm" novalidate hidden>
+   <h3>Complete your order</h3>
+   <p>Your selections are filled in below. Add your delivery details to confirm.</p>
+   <div class="fgrid">
+    <div><label for="fName">Full Name *</label><input type="text" id="fName" autocomplete="name"><span class="err"></span></div>
+    <div><label for="fEmail">Email Address *</label><input type="email" id="fEmail" autocomplete="email"><span class="err"></span></div>
+    <div><label for="fPhone">Mobile Number *</label><input type="tel" id="fPhone" maxlength="10" inputmode="numeric" placeholder="10-digit mobile number" autocomplete="tel"><span class="err"></span></div>
+    <div><label for="fCity">City *</label><input type="text" id="fCity" autocomplete="address-level2"><span class="err"></span></div>
+    <div class="full"><label for="fAddr">Delivery Address *</label><textarea id="fAddr" rows="2" autocomplete="street-address"></textarea><span class="err"></span></div>
+    <div><label for="fPin">PIN Code *</label><input type="text" id="fPin" maxlength="6" inputmode="numeric" autocomplete="postal-code"><span class="err"></span></div>
+    <div><label for="fPlan">Subscription Plan</label><input type="text" id="fPlan" readonly><span class="err"></span></div>
+    <div><label for="fSize">Box Size</label><input type="text" id="fSize" readonly><span class="err"></span></div>
+    <div><label for="fFreq">Delivery Frequency</label><input type="text" id="fFreq" readonly><span class="err"></span></div>
+    <div class="full"><label for="fAddons">Selected Add-on Products</label><input type="text" id="fAddons" readonly></div>
+    <div class="full"><label for="fTotal">Final Total Price</label><input type="text" id="fTotal" readonly></div>
+    <div class="full"><button class="btn btn-p" type="submit">Place Order</button></div>
+   </div>
+  </form>
+  <div class="ok" id="ok" role="status"></div>
+ </div>
+</section>
+
+<!-- SECTION 6: REVIEWS -->
+<section id="reviews" class="sec">
+ <div class="wrap">
+  <div class="head rv"><h2>What our subscribers say</h2><p>Real feedback from families who get a Farm2Door box every week.</p></div>
+  <div class="grid" id="reviewGrid"></div>
+  <div class="band rv">
+   <div><b><span class="count" data-to="5000" data-suf="+">0</span></b>Happy Subscribers</div>
+   <div><b><span class="count" data-to="100" data-suf="+">0</span></b>Local Farmers</div>
+   <div><b><span class="count" data-to="98" data-suf="%">0</span></b>Customer Satisfaction</div>
+  </div>
+  <div class="cta rv"><h2>Start Your Farm-Fresh Journey Today</h2><a href="#subscribe" class="btn">Choose Your Plan</a></div>
+ </div>
+</section>
+
+<footer><div class="wrap">© 2026 Farm2Door — Fresh From Farm. Delivered to Your Door.</div></footer>
+
+<!-- Customize modal -->
+<div class="overlay" id="overlay">
+ <div class="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <button class="x" id="mClose" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+  <h3 id="mTitle"></h3><p id="mDesc"></p>
+  <h4>Choose a box size</h4>
+  <div class="opts" id="mSizes"></div>
+  <div class="mres"><div><small>Box price</small><div class="price" id="mPrice"></div><div id="mWeight"></div></div><button class="btn btn-p" id="mUse">Use this box</button></div>
+ </div>
+</div>
+<button id="top" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
+
+<script>
+/* ===== Data ===== */
+const BOXES=[
+ {id:'fruit',e:'🍎',n:'Fresh Fruit Box',d:'Sweet, juicy fruit picked at peak ripeness.',items:['Apples','Bananas','Oranges','Grapes'],p:299},
+ {id:'veg',e:'🥕',n:'Organic Vegetable Box',d:'Everyday vegetables grown without chemicals.',items:['Tomatoes','Potatoes','Spinach','Carrots'],p:249},
+ {id:'fam',e:'🧺',n:'Family Farm Box',d:'A full week of produce for the whole household.',items:['Seasonal fruits','Fresh vegetables','Leafy greens','Seasonal produce'],p:599},
+ {id:'prem',e:'🥭',n:'Premium Organic Box',d:'Our best picks, certified organic.',items:['Premium fruits','Organic vegetables','Exotic seasonal produce'],p:799}
+];
+const SIZES=[{id:'S',n:'Small Box',kg:'2–3 kg',m:1},{id:'M',n:'Medium Box',kg:'4–5 kg',m:1.6},{id:'L',n:'Large Box',kg:'7–8 kg',m:2.2}];
+const PLANS=[
+ {id:'basic',n:'Basic Plan',p:499,box:'Small produce box',f:['Fresh seasonal fruits and vegetables','Weekly delivery','Basic customer support']},
+ {id:'family',n:'Family Plan',p:899,pop:1,box:'Medium produce box',f:['Variety of seasonal fruits and vegetables','Flexible delivery schedule','Priority customer support']},
+ {id:'premium',n:'Premium Plan',p:1399,box:'Large produce box',f:['Premium organic fruits and vegetables','Flexible delivery schedule','Free delivery','Priority support']}
+];
+const ADDONS=[{id:'milk',n:'Organic Milk',p:60},{id:'eggs',n:'Farm Fresh Eggs',p:90},{id:'paneer',n:'Fresh Paneer',p:120},{id:'honey',n:'Organic Honey',p:180},{id:'almonds',n:'Almonds',p:150},{id:'straw',n:'Fresh Strawberries',p:100}];
+const FREQS=[
+ {id:'w1',n:'Once a Week',d:'Delivered every Saturday morning, 7–10 AM.'},
+ {id:'w2',n:'Twice a Week',d:'Delivered every Tuesday and Saturday morning.'},
+ {id:'b',n:'Once Every Two Weeks',d:'Delivered every second Saturday morning.'},
+ {id:'m',n:'Once a Month',d:'Delivered on the first Saturday of each month.'}
+];
+const FARMERS=[
+ {n:'Rajesh Patil',f:'Green Valley Farms',l:'Pune, Maharashtra',s:'Organic vegetables',x:'15+ years',b:'Grows tomatoes and spinach using compost and drip irrigation.',c:'#2E7D32,#52a447'},
+ {n:'Sunita Deshmukh',f:'Sunrise Organic Farm',l:'Nashik, Maharashtra',s:'Fresh fruits',x:'12+ years',b:'Her grape and orange orchards are known for natural sweetness.',c:'#F4A261,#e76f51'},
+ {n:'Amit Sharma',f:'Fresh Roots Farm',l:'Satara, Maharashtra',s:'Seasonal produce',x:'10+ years',b:'Rotates crops through the year so each box reflects the season.',c:'#1B4332,#52a447'},
+ {n:'Kavita More',f:"Nature's Basket Farm",l:'Kolhapur, Maharashtra',s:'Leafy greens and vegetables',x:'8+ years',b:'Harvests greens at dawn so they reach you crisp and fresh.',c:'#6a994e,#2E7D32'}
+];
+const REVIEWS=[
+ {n:'Priya Kulkarni',r:5,t:'The fruits and vegetables are always fresh. I love getting farm-fresh produce delivered directly to my home.',p:'Family Plan'},
+ {n:'Rahul Mehta',r:5,t:'Farm2Door has made grocery shopping so easy. The Family Box is perfect for our household.',p:'Family Plan'},
+ {n:'Sneha Joshi',r:4.5,t:'Excellent quality and reliable delivery. I really appreciate supporting local farmers.',p:'Basic Plan'},
+ {n:'Arjun Desai',r:5,t:'The subscription service saves me time, and the produce quality is much better than regular grocery stores.',p:'Premium Plan'}
+];
+/* ===== State + helpers ===== */
+const state={plan:null,size:'S',freq:null,addons:new Set(),box:null};
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const inr=n=>'₹'+n.toLocaleString('en-IN');
+const sizeOf=id=>SIZES.find(s=>s.id===id);
+
+/* ===== Render static sections ===== */
+$('#boxGrid').innerHTML=BOXES.map(b=>`
+ <article class="card prod rv"><div class="pic" role="img" aria-label="${b.n}"><span class="fresh">Fresh today</span>${b.e}</div>
+ <h3>${b.n}</h3><p>${b.d}</p><ul class="items">${b.items.map(i=>`<li>${i}</li>`).join('')}</ul>
+ <div class="pfoot"><span class="price"><small>from </small>${inr(b.p)}</span><button class="btn btn-p btn-sm" data-box="${b.id}">Customize Box</button></div></article>`).join('');
+$('#farmerGrid').innerHTML=FARMERS.map(f=>`
+ <article class="card farmer rv"><div class="av" style="background:linear-gradient(135deg,${f.c})" role="img" aria-label="Portrait placeholder for ${f.n}">${f.n.split(' ').map(w=>w[0]).join('')}</div>
+ <h3>${f.n}</h3><div class="farm">${f.f}</div><div class="loc"><i class="fa-solid fa-location-dot"></i> ${f.l}</div>
+ <div class="tags"><span>${f.s}</span><span>${f.x}</span></div><p>${f.b}</p></article>`).join('');
+const stars=r=>Array.from({length:5},(_,i)=>`<i class="fa-${r>=i+1?'solid fa-star':r>=i+.5?'solid fa-star-half-stroke':'regular fa-star'}"></i>`).join('');
+$('#reviewGrid').innerHTML=REVIEWS.map(v=>`
+ <article class="card rv"><div class="stars" role="img" aria-label="${v.r} out of 5 stars">${stars(v.r)}</div><p>“${v.t}”</p>
+ <div class="who"><div class="av" style="background:var(--grad)" aria-hidden="true">${v.n[0]}</div><div><b>${v.n}</b><small>${v.p} subscriber</small></div></div></article>`).join('');
+$('#planGrid').innerHTML=PLANS.map(p=>`
+ <article class="card plan rv ${p.pop?'pop':''}" data-plan="${p.id}">${p.pop?'<span class="badge">Most Popular</span>':''}
+ <h3>${p.n}</h3><div class="price">${inr(p.p)} <small>per delivery</small></div><div class="bx">${p.box}</div>
+ <ul>${p.f.map(f=>`<li><i class="fa-solid fa-check"></i>${f}</li>`).join('')}</ul>
+ <button class="btn ${p.pop?'btn-p':'btn-o'}" data-plan-btn="${p.id}">Choose Plan</button></article>`).join('');
+const optHtml=(name,type,items,fn)=>items.map(i=>`<label class="opt"><input type="${type}" name="${name}" value="${i.id}">${fn(i)}</label>`).join('');
+$('#sizeOpts').innerHTML=optHtml('size','radio',SIZES,s=>`${s.n}<small>${s.kg}</small><small class="pr">× ${s.m} price</small>`);
+$('#addonOpts').innerHTML=optHtml('addon','checkbox',ADDONS,a=>`${a.n}<small class="pr">+ ${inr(a.p)}</small>`);
+$('#freqOpts').innerHTML=optHtml('freq','radio',FREQS,f=>f.n);
+$('#mSizes').innerHTML=optHtml('msize','radio',SIZES,s=>`${s.n}<small>${s.kg}</small>`);
+
+/* ===== Price calculation: plan price x size multiplier + add-ons ===== */
+function calc(){
+ const plan=PLANS.find(p=>p.id===state.plan),base=plan?plan.p:0,sz=sizeOf(state.size);
+ const adj=Math.max(0,Math.round(base*sz.m)-base);
+ const adds=ADDONS.filter(a=>state.addons.has(a.id)),addTot=adds.reduce((s,a)=>s+a.p,0);
+ return{plan,base,sz,adj,adds,addTot,total:Math.max(0,base+adj+addTot)};
+}
+/* Refresh the summary panel, option highlights and read-only form fields */
+function render(){
+ const c=calc(),fr=FREQS.find(f=>f.id===state.freq);
+ $$('[data-plan]').forEach(el=>el.classList.toggle('sel',el.dataset.plan===state.plan));
+ $$('input[name=size]').forEach(i=>i.checked=i.value===state.size);
+ $$('input[name=freq]').forEach(i=>i.checked=i.value===state.freq);
+ $$('input[name=addon]').forEach(i=>i.checked=state.addons.has(i.value));
+ $('#sizeNote').innerHTML=`<b>${c.sz.n}</b> · ${c.sz.kg} of produce · price multiplier × ${c.sz.m}`;
+ $('#freqNote').textContent=fr?fr.d:'Select how often you want your box.';
+ const addNames=c.adds.map(a=>`${a.n} (${inr(a.p)})`);
+ $('#sumRows').innerHTML=[
+  ['Plan',c.plan?c.plan.n:'Not selected'],
+  ['Base price',c.plan?inr(c.base):'—'],
+  ['Box size',`${c.sz.n} (${c.sz.kg})`],
+  ['Size adjustment (× '+c.sz.m+')','+ '+inr(c.adj)],
+  ['Frequency',fr?fr.n:'Not selected'],
+  ['Preferred box',state.box?state.box.n:'Any seasonal box'],
+  ['Add-ons',addNames.length?addNames.join(', '):'None']
+ ].map(r=>`<div class="row"><span>${r[0]}</span><span>${r[1]}</span></div>`).join('')+(c.adds.length?`<div class="row"><span>Add-ons subtotal</span><span>+ ${inr(c.addTot)}</span></div>`:'');
+ $('#sumTotal').textContent=inr(c.total);
+ $('#fPlan').value=c.plan?c.plan.n:'';$('#fSize').value=`${c.sz.n} (${c.sz.kg})`;
+ $('#fFreq').value=fr?fr.n:'';$('#fAddons').value=addNames.length?addNames.join(', '):'None';$('#fTotal').value=inr(c.total);
+}
+/* Selection handlers */
+function selectPlan(id){state.plan=id;clearErr($('#fPlan'));render()}
+$('#planGrid').addEventListener('click',e=>{const el=e.target.closest('[data-plan]');if(el)selectPlan(el.dataset.plan)});
+$('#sizeOpts').addEventListener('change',e=>{state.size=e.target.value;clearErr($('#fSize'));render()});
+$('#freqOpts').addEventListener('change',e=>{state.freq=e.target.value;clearErr($('#fFreq'));render()});
+$('#addonOpts').addEventListener('change',e=>{e.target.checked?state.addons.add(e.target.value):state.addons.delete(e.target.value);render()});
+
+/* ===== Box customizer modal ===== */
+const ov=$('#overlay');let curBox=null,mSize='S',lastFocus=null;
+function updateModal(){
+ const s=sizeOf(mSize);$$('input[name=msize]').forEach(i=>i.checked=i.value===mSize);
+ $('#mPrice').textContent=inr(Math.round(curBox.p*s.m));$('#mWeight').textContent=`${s.kg} of produce`;
+}
+function openModal(id){
+ curBox=BOXES.find(b=>b.id===id);mSize=state.size;lastFocus=document.activeElement;
+ $('#mTitle').textContent=curBox.n;$('#mDesc').textContent=curBox.items.join(', ');updateModal();
+ ov.classList.add('show');requestAnimationFrame(()=>ov.classList.add('fade'));document.body.style.overflow='hidden';$('#mClose').focus();
+}
+function closeModal(){ov.classList.remove('fade');document.body.style.overflow='';setTimeout(()=>ov.classList.remove('show'),250);if(lastFocus)lastFocus.focus()}
+$('#boxGrid').addEventListener('click',e=>{const b=e.target.closest('[data-box]');if(b)openModal(b.dataset.box)});
+$('#mSizes').addEventListener('change',e=>{mSize=e.target.value;updateModal()});
+$('#mUse').onclick=()=>{state.box=curBox;state.size=mSize;render();closeModal();setTimeout(()=>$('.build').scrollIntoView({behavior:'smooth'}),280)};
+$('#mClose').onclick=closeModal;
+ov.onclick=e=>{if(e.target===ov)closeModal()};
+addEventListener('keydown',e=>{if(e.key==='Escape'&&ov.classList.contains('show'))closeModal()});
+
+/* ===== Order form ===== */
+const form=$('#orderForm');
+function setErr(el,msg){el.classList.toggle('bad',!!msg);const s=el.parentElement.querySelector('.err');if(s)s.textContent=msg||''}
+function clearErr(el){setErr(el,'')}
+const rules={
+ fName:v=>v.trim()?'':'Enter your full name.',
+ fEmail:v=>!v.trim()?'Enter your email address.':!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim())?'Enter a valid email, like name@example.com.':'',
+ fPhone:v=>!v?'Enter your mobile number.':!/^[6-9]\d{9}$/.test(v)?'Enter a 10-digit Indian mobile number starting with 6–9.':'',
+ fAddr:v=>v.trim()?'':'Enter your delivery address.',
+ fCity:v=>v.trim()?'':'Enter your city.',
+ fPin:v=>!v?'Enter your PIN code.':!/^\d{6}$/.test(v)?'PIN code must be exactly 6 digits.':'',
+ fPlan:v=>v?'':'Choose a subscription plan above.',
+ fSize:v=>v?'':'Select a box size above.',
+ fFreq:v=>v?'':'Select a delivery frequency above.'
+};
+Object.keys(rules).forEach(id=>{const el=$('#'+id);
+ el.addEventListener('input',()=>{if(id==='fPhone'||id==='fPin')el.value=el.value.replace(/\D/g,'');clearErr(el)});
+ if(!el.readOnly)el.addEventListener('blur',()=>setErr(el,rules[id](el.value)))});
+/* Reveal the form (confirmation step) */
+$('#orderBtn').onclick=()=>{form.hidden=false;$('#ok').classList.remove('show');render();form.scrollIntoView({behavior:'smooth'});setTimeout(()=>$('#fName').focus({preventScroll:true}),600)};
+form.addEventListener('submit',e=>{
+ e.preventDefault();let first=null;
+ Object.keys(rules).forEach(id=>{const el=$('#'+id),m=rules[id](el.value);setErr(el,m);if(m&&!first)first=el});
+ if(first){first.scrollIntoView({behavior:'smooth',block:'center'});if(!first.readOnly)first.focus();return}
+ const c=calc(),ok=$('#ok'),id='F2D-'+Date.now().toString().slice(-6);
+ ok.innerHTML=`<h4><i class="fa-solid fa-circle-check"></i> Order confirmed, ${$('#fName').value.trim().split(' ')[0]}!</h4>
+  <p>Order <b>${id}</b>: ${c.plan.n}, ${c.sz.n}, ${FREQS.find(f=>f.id===state.freq).n}. Add-ons: ${$('#fAddons').value}.</p>
+  <p>Total per delivery: <b>${inr(c.total)}</b>. A confirmation will be sent to ${$('#fEmail').value.trim()}.</p>`;
+ form.hidden=true;form.reset();ok.classList.add('show');
+ Object.assign(state,{plan:null,size:'S',freq:null,box:null});state.addons.clear();render();
+ ok.scrollIntoView({behavior:'smooth',block:'center'});
+});
+
+/* ===== Nav, scroll effects, reveal, counters ===== */
+const nav=$('#nav'),menu=$('#menu'),burger=$('#burger'),topBtn=$('#top'),secs=$$('section');
+burger.onclick=()=>{const o=menu.classList.toggle('open');burger.setAttribute('aria-expanded',o)};
+$$('a',menu).forEach(a=>a.onclick=()=>{menu.classList.remove('open');burger.setAttribute('aria-expanded',false)});
+function onScroll(){
+ const y=scrollY;nav.classList.toggle('stuck',y>40);topBtn.classList.toggle('show',y>600);
+ let cur=secs[0].id;secs.forEach(s=>{if(s.offsetTop-120<=y)cur=s.id});
+ $$('a',menu).forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+cur));
+}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+topBtn.onclick=()=>scrollTo({top:0,behavior:'smooth'});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+$$('.rv').forEach(el=>io.observe(el));
+function animateCount(el){
+ const to=+el.dataset.to,suf=el.dataset.suf||'',t0=performance.now();
+ (function step(t){const k=Math.min((t-t0)/1600,1);el.textContent=Math.round(to*(1-Math.pow(1-k,3))).toLocaleString('en-IN')+suf;if(k<1)requestAnimationFrame(step)})(t0);
+}
+const cio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){animateCount(e.target);cio.unobserve(e.target)}}),{threshold:.6});
+$$('.count').forEach(el=>cio.observe(el));
+render();
+</script>
+</body>
+</html>
